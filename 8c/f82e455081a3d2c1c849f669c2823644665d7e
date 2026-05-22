@@ -1,0 +1,50 @@
+prek.toml
+  s_2b985ae430ed8d::t_03e3424b1f632d 1-49
+.github/workflows/prek.yml
+  s_2b985ae430ed8d::t_12827652679f63 1-13
+backlog/decisions/003-global-plugin-config-only.md
+  s_2b985ae430ed8d::t_913c13af7f3c7e 1-21
+backlog/decisions/002-case-insensitive-tool-names.md
+  s_2b985ae430ed8d::t_4bd5b5974146e9 1-19
+README.md
+  s_2b985ae430ed8d::t_05e2be2e7b4093 133,150-151,153-163,171-174
+  s_2b985ae430ed8d::t_a6f9ff28ac1d8d 189-192
+  s_2b985ae430ed8d::t_5ee5e01a6d7fee 242-251
+backlog/decisions/001-prek-hook-runner.md
+  s_2b985ae430ed8d::t_674b8c211f24d8 1-18
+backlog/tasks/SG-001.md
+  s_2b985ae430ed8d::t_9760fe17c2cf75 1-32
+guard-core.test.ts
+  s_2b985ae430ed8d::t_5b4167992e0835 238-308
+guard-core.ts
+  s_2b985ae430ed8d::t_370d71157d720a 257
+  s_2b985ae430ed8d::t_c1e923ffe7fd0f 242
+  s_2b985ae430ed8d::t_fd1e909f0b070f 233
+  s_2b985ae430ed8d::t_aa5c87cb17efc9 318
+  s_2b985ae430ed8d::t_ac7a4be160bc4a 312-313,329
+  s_2b985ae430ed8d::t_764a0c15246778 224,231,236
+  s_2b985ae430ed8d::t_95a9186699cc4a 331
+  s_2b985ae430ed8d::t_323406c8159d7e 347
+  s_2b985ae430ed8d::t_7e419ff1b218e9 266
+  s_2b985ae430ed8d::t_582dc36a62da74 275
+backlog/tasks/SG-002.md
+  s_2b985ae430ed8d::t_a2e62c7d10ffa9 1-30
+backlog/tasks/SG-003.md
+  s_2b985ae430ed8d::t_1477eddb3154f9 1-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.0",
+  "base_commit_sha": "8cf82e455081a3d2c1c849f669c2823644665d7e",
+  "prompts": {},
+  "sessions": {
+    "s_2b985ae430ed8d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_1b03858e3ffeA1F5Eb2hSyVD3I",
+        "model": "deepseek-v4-flash"
+      },
+      "human_author": "Lenucksi <lenucksi@users.noreply.github.com>"
+    }
+  }
+}
