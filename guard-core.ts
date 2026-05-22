@@ -221,24 +221,25 @@ function both(tool: string): string {
 }
 
 function buildErrorMessage(
-	tool: string,
+	rawTool: string,
 	blockedPath: string,
 	matchedExt: string | null,
 	entry: ExtEntry | null,
 	toolInput: Record<string, unknown>,
 	cmd: string,
 ): string {
+	const tool = rawTool.toLowerCase()
 	const lspPlugin = entry?.lsp_plugin || null
-	const serenaOk = entry?.serena ?? tool === "Grep"
+	const serenaOk = entry?.serena ?? tool === "grep"
 	const serenaStatus = serenaOk ? "SERENA: full support" : "SERENA: limited/no support"
 
-	let header = `⛔ FORBIDDEN — ${tool} on code files. ${serenaStatus}.`
+	let header = `⛔ FORBIDDEN — ${rawTool} on code files. ${serenaStatus}.`
 	if (matchedExt) header += `  [${matchedExt}]`
 
 	const target = blockedPath || cmd
 	let specific = ""
 
-	if (tool === "Read") {
+	if (tool === "read") {
 		const rel = toRelative(blockedPath)
 		const offset = (toolInput.offset as number) || 0
 		const limit = toolInput.limit as number | undefined
@@ -253,7 +254,7 @@ function buildErrorMessage(
 			`  — OR for a named symbol —`,
 			`  ${both("find_symbol")}(name_path="SymbolName", include_body=True)`,
 		].join("\n")
-	} else if (tool === "Edit") {
+	} else if (tool === "edit") {
 		const rel = toRelative(blockedPath)
 		specific = [
 			"USE ONE OF THESE:",
@@ -262,7 +263,7 @@ function buildErrorMessage(
 			`    relative_path="${rel}", ...)`,
 			`  ${both("insert_after_symbol")}(...)   ← new code after a symbol`,
 		].join("\n")
-	} else if (tool === "Write") {
+	} else if (tool === "write") {
 		const rel = toRelative(blockedPath)
 		specific = [
 			"USE ONE OF THESE:",
@@ -271,7 +272,7 @@ function buildErrorMessage(
 			`    relative_path="${rel}", ...)`,
 			`  ${both("insert_before_symbol")}(...)`,
 		].join("\n")
-	} else if (tool === "Grep") {
+	} else if (tool === "grep") {
 		const pattern = (toolInput.pattern as string) || "..."
 		const pathArg = (toolInput.path as string) || ""
 		const relPathArg = pathArg && resolve(pathArg) !== pathArg ? pathArg : toRelative(pathArg)
@@ -308,12 +309,13 @@ export function evaluate(input: GuardInput): GuardResult {
 	const cfg = loadConfig()
 	if (!cfg) return { blocked: false }
 
-	const { tool, filePath, command } = input
+	const { tool: rawTool, filePath, command } = input
+	const tool = rawTool.toLowerCase()
 	let block = false
 	let matchedExt: string | null = null
 	let entry: ExtEntry | null = null
 
-	if (tool === "Read" || tool === "Edit" || tool === "Write") {
+	if (tool === "read" || tool === "edit" || tool === "write") {
 		const fp = filePath || ""
 		if (EXCLUDED_PREFIXES.some((p) => fp.toLowerCase().includes(p))) {
 			return { blocked: false }
@@ -324,9 +326,9 @@ export function evaluate(input: GuardInput): GuardResult {
 			matchedExt = result.ext
 			entry = result.entry
 		}
-	} else if (tool === "Grep") {
+	} else if (tool === "grep") {
 		block = true
-	} else if (tool === "Bash") {
+	} else if (tool === "bash") {
 		const cmd = command || ""
 		const firstSeg = cmd.split("|")[0] || ""
 		block = bashTargetsCode(firstSeg)
@@ -342,7 +344,7 @@ export function evaluate(input: GuardInput): GuardResult {
 	}
 
 	result.errorMessage = buildErrorMessage(
-		tool,
+		rawTool,
 		result.blockedPath || "",
 		matchedExt,
 		entry,

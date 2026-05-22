@@ -235,3 +235,74 @@ describe("evaluate", () => {
 		expect(cfg).toBeNull()
 	})
 })
+
+// -- Case-insensitive tool names ----------------------------------------------
+
+describe("evaluate with case-insensitive tool names", () => {
+	test("lowercase 'read' is blocked", () => {
+		createExtensionsYaml([".ts"])
+		loadConfig(join(tmpDir, "extensions.yaml"))
+		const result = evaluate({ tool: "read", filePath: "/project/src/main.ts" })
+		expect(result.blocked).toBe(true)
+	})
+
+	test("uppercase 'READ' is blocked", () => {
+		createExtensionsYaml([".ts"])
+		loadConfig(join(tmpDir, "extensions.yaml"))
+		const result = evaluate({ tool: "READ", filePath: "/project/src/main.ts" })
+		expect(result.blocked).toBe(true)
+		expect(result.errorMessage).toContain("serena_read_file")
+	})
+
+	test("lowercase 'edit' is blocked", () => {
+		createExtensionsYaml([".ts"])
+		loadConfig(join(tmpDir, "extensions.yaml"))
+		const result = evaluate({ tool: "edit", filePath: "/project/src/main.ts" })
+		expect(result.blocked).toBe(true)
+		expect(result.errorMessage).toContain("serena_replace_symbol_body")
+	})
+
+	test("lowercase 'write' is blocked", () => {
+		createExtensionsYaml([".py"])
+		loadConfig(join(tmpDir, "extensions.yaml"))
+		const result = evaluate({ tool: "write", filePath: "/project/src/module.py" })
+		expect(result.blocked).toBe(true)
+		expect(result.errorMessage).toContain("serena_insert_after_symbol")
+	})
+
+	test("lowercase 'grep' is blocked", () => {
+		createExtensionsYaml([".ts"])
+		loadConfig(join(tmpDir, "extensions.yaml"))
+		const result = evaluate({ tool: "grep", grepPattern: "foo", grepPath: "/project" })
+		expect(result.blocked).toBe(true)
+		expect(result.errorMessage).toContain("serena_search_for_pattern")
+	})
+
+	test("lowercase 'bash' with rg is blocked", () => {
+		createExtensionsYaml([".ts"])
+		loadConfig(join(tmpDir, "extensions.yaml"))
+		const result = evaluate({ tool: "bash", command: 'rg "pattern" src/' })
+		expect(result.blocked).toBe(true)
+	})
+
+	test("lowercase 'bash' pipeline grep is not blocked", () => {
+		createExtensionsYaml([".ts"])
+		loadConfig(join(tmpDir, "extensions.yaml"))
+		const result = evaluate({ tool: "bash", command: "cmd | grep pattern" })
+		expect(result.blocked).toBe(false)
+	})
+
+	test("lowercase 'read' on .md file is allowed", () => {
+		createExtensionsYaml([".ts", ".py"])
+		loadConfig(join(tmpDir, "extensions.yaml"))
+		const result = evaluate({ tool: "read", filePath: "/project/readme.md" })
+		expect(result.blocked).toBe(false)
+	})
+
+	test("error message preserves original tool case", () => {
+		createExtensionsYaml([".ts"])
+		loadConfig(join(tmpDir, "extensions.yaml"))
+		const result = evaluate({ tool: "READ", filePath: "/project/src/main.ts" })
+		expect(result.errorMessage).toContain("READ on code files")
+	})
+})

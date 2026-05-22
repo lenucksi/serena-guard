@@ -130,7 +130,7 @@ Replace `/path/to/serena-guard` with the directory where you cloned this repo.
 `guard.sh` derives everything from its own `$DIR`, so the absolute clone path is
 the only thing you need to change.
 
-### OpenCode — Global
+### OpenCode — Global (recommended)
 
 Compile the plugin (requires Bun):
 
@@ -147,15 +147,31 @@ ln -s /absolute/path/to/serena-guard/opencode-plugin.js \
 
 OpenCode auto-loads all `.js` files from `~/.config/opencode/plugins/`.
 
-### OpenCode — Per Project
+Alternatively, add the absolute path to the `plugin` array in your **global** config
+`~/.config/opencode/opencode.json`:
 
-Add to `opencode.json`:
+```json
+{
+  "plugin": [
+    "/absolute/path/to/serena-guard/opencode-plugin.js"
+  ]
+}
+```
+
+### ⚠️ OpenCode — Per Project (not recommended)
+
+Adding to a project-level `opencode.json` **overrides** the global `plugin` array:
 
 ```json
 {
   "plugin": ["./path/to/serena-guard/opencode-plugin.js"]
 }
 ```
+
+OpenCode's JSON config merge **replaces** arrays rather than concatenating them.
+If your project-level config defines a `plugin` array, the global `plugin`
+array is ignored. This means you lose any other globally configured plugins
+(e.g., snip, backlog-guard, agentmemory-capture). **Prefer global configuration.**
 
 ### Automated Install
 
@@ -169,6 +185,10 @@ It handles Claude Code (project-local or global) and OpenCode (global or per-pro
 configuration, and builds the plugin if needed.
 
 ## What gets blocked
+
+Tool names are matched **case-insensitively** — `"read"`, `"Read"`, and `"READ"`
+are all blocked. This matches opencode's lowercase tool names (e.g., `"read"`,
+`"edit"`, `"write"`) while remaining compatible with any casing.
 
 **Always blocked:**
 - `Read`, `Edit`, `Write` on any extension listed in `extensions.yaml`
@@ -218,6 +238,16 @@ bun run guard:test     # Tests
 bun run guard:build    # Build OpenCode plugin
 bun run guard:dev      # Test + build
 ```
+
+## Scope: main thread and sub-agents
+
+The guard blocks tool calls in **both** the main agent thread and in
+**sub-agents** (e.g., `@general`, `@explore`). Plugin hooks
+(`tool.execute.before`) fire at the tool execution pipeline level, which is
+shared by all agents. Tested and confirmed: a sub-agent receiving
+`read(guard-core.ts)` gets the same `⛔ FORBIDDEN` block as the main thread.
+
+This prevents circumvention via "`@general, read this file for me`".
 
 ## How it works per tool
 

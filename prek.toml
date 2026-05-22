@@ -1,0 +1,49 @@
+default_install_hook_types = ["pre-commit", "commit-msg"]
+
+[[repos]]
+repo = "builtin"
+hooks = [
+	{ id = "trailing-whitespace", exclude = "backlog/" },
+	{ id = "end-of-file-fixer", exclude = "backlog/" },
+	{ id = "check-yaml" },
+	{ id = "check-json" },
+	{ id = "check-toml" },
+	{ id = "check-added-large-files" },
+	{ id = "check-merge-conflict" },
+	{ id = "detect-private-key" },
+	{ id = "mixed-line-ending", args = ["--fix=lf"] },
+]
+
+[[repos]]
+repo = "local"
+
+[[repos.hooks]]
+id = "biome-check"
+name = "biome check"
+language = "system"
+entry = "bun run check"
+files = "\\.(ts|js|json)$"
+stages = ["pre-commit"]
+
+[[repos.hooks]]
+id = "typecheck"
+name = "type check"
+language = "system"
+entry = "bun run check:types"
+files = "\\.ts$"
+stages = ["pre-commit"]
+
+[[repos.hooks]]
+id = "guard-test"
+name = "guard tests"
+language = "system"
+entry = "bun run guard:test"
+files = "^guard-core\\.(ts|test\\.ts)$"
+stages = ["pre-commit"]
+
+[[repos.hooks]]
+id = "cog-verify"
+name = "conventional commit"
+language = "system"
+entry = "bash -c 'if ! head -1 \"$1\" | grep -qE \"^Merge \"; then exec cog verify --file \"$1\"; fi' --"
+stages = ["commit-msg"]
