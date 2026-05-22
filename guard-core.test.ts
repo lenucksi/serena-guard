@@ -164,8 +164,8 @@ describe("evaluate", () => {
 		loadConfig(join(tmpDir, "extensions.yaml"))
 		const result = evaluate({ tool: "Read", filePath: "/project/src/main.ts" })
 		expect(result.blocked).toBe(true)
-		expect(result.errorMessage).toContain("serena_read_file")
-		expect(result.errorMessage).toContain("mcp__plugin_serena_serena__read_file")
+		expect(result.errorMessage).toContain("serena_find_symbol")
+		expect(result.errorMessage).toContain("mcp__plugin_serena_serena__find_symbol")
 		expect(result.errorMessage).toContain("[.ts]")
 	})
 
@@ -251,7 +251,7 @@ describe("evaluate with case-insensitive tool names", () => {
 		loadConfig(join(tmpDir, "extensions.yaml"))
 		const result = evaluate({ tool: "READ", filePath: "/project/src/main.ts" })
 		expect(result.blocked).toBe(true)
-		expect(result.errorMessage).toContain("serena_read_file")
+		expect(result.errorMessage).toContain("serena_find_symbol")
 	})
 
 	test("lowercase 'edit' is blocked", () => {

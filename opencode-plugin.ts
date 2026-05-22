@@ -31,7 +31,7 @@ export const SerenaGuardPlugin = async () => {
 		) => {
 			output.system.push(
 				"The serena-guard plugin blocks direct Read/Edit/Write/Grep/Bash on code files. " +
-					"Use Serena MCP tools (serena_find_symbol, serena_read_file, serena_replace_symbol_body, " +
+					"Use Serena MCP tools (serena_find_symbol, serena_replace_symbol_body, " +
 					"serena_search_for_pattern) or built-in LSP tools (lsp tool) for code navigation and editing. " +
 					"Do NOT manually try to work around the guard — it enforces correct tool usage.",
 			)

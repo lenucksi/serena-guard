@@ -1,6 +1,5 @@
-import { execSync } from "node:child_process"
 import { existsSync, readFileSync } from "node:fs"
-import { basename, dirname, join, resolve } from "node:path"
+import { basename, dirname, join, relative, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { parse as parseShell } from "shell-quote"
 import { parse as parseYaml } from "yaml"
@@ -196,13 +195,7 @@ export function bashTargetsCode(segment: string): boolean {
 
 export function toRelative(absPath: string): string {
 	try {
-		const root = execSync("git rev-parse --show-toplevel", {
-			cwd: dirname(absPath),
-			stdio: ["ignore", "pipe", "ignore"],
-		})
-			.toString()
-			.trim()
-		return resolve(absPath).replace(`${resolve(root)}/`, "")
+		return relative(process.cwd(), resolve(absPath))
 	} catch {
 		return absPath
 	}
@@ -248,11 +241,8 @@ function buildErrorMessage(
 			: `start_line=${offset}`
 		specific = [
 			"USE THIS:",
-			`  ${both("read_file")}(`,
-			`    relative_path="${rel}", ${rangeArgs}`,
-			"  )",
-			`  — OR for a named symbol —`,
-			`  ${both("find_symbol")}(name_path="SymbolName", include_body=True)`,
+			`  ${both("find_symbol")}(name_path_pattern="...", include_body=True)`,
+			`  ${both("search_for_pattern")}(substring_pattern="...", relative_path="${rel}")`,
 		].join("\n")
 	} else if (tool === "edit") {
 		const rel = toRelative(blockedPath)
