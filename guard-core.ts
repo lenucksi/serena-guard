@@ -280,7 +280,7 @@ function buildErrorMessage(
 			"USE THIS:",
 			`  ${both("search_for_pattern")}(pattern="...", relative_path="...")`,
 			`  ${both("find_symbol")}(name_path="...")`,
-			`  ${both("find_file")}(pattern="...")`,
+			`  ${both("find_symbol")}(pattern="...")`,
 		].join("\n")
 	}
 
@@ -338,7 +338,12 @@ export function evaluate(input: GuardInput): GuardResult {
 		result.blockedPath || "",
 		matchedExt,
 		entry,
-		{},
+		{
+			pattern: input.grepPattern,
+			path: input.grepPath,
+			command: input.command,
+			filePath: input.filePath,
+		},
 		command || "",
 	)
 
