@@ -1,0 +1,20 @@
+guard-core.ts
+  s_271bc6712a6613::t_6ed22ca0d95879 283
+  s_271bc6712a6613::t_dc91e35e62e5e0 341-346
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.0",
+  "base_commit_sha": "c007142093abebe8941c962b157becf859513b7f",
+  "prompts": {},
+  "sessions": {
+    "s_271bc6712a6613": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_1aedf7e72ffeikTTK6DonAVzXG",
+        "model": "deepseek-v4-flash-free"
+      },
+      "human_author": "Lenucksi <lenucksi@users.noreply.github.com>"
+    }
+  }
+}
