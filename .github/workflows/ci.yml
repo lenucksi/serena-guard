@@ -22,7 +22,7 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run check .
       - run: bunx tsc --noEmit
-      - uses: reviewdog/action-actionlint@a7e7e36f2c77b33eeb7862a4d1ed6317ca9a7a5e # v1.65.2
+      - uses: reviewdog/action-actionlint@a5524e1c19e62881d79c1f1b9b6f09f16356e281 # v1.65.2
 
   test:
     name: Test
